@@ -1,0 +1,7 @@
+# Introduction
+In this article you'll learn to use the **Timeline Calendar** web part, including both it's _basic_ and _advanced_ features.
+
+# Timeline Features
+After adding the web part to a page you'll see some of it's basic structural elements. Above the timeline itself is the legend with the filterable **Categories** that you configure. On the left of the timeline are _optional_ **Rows** (or swim lanes) that you can configure. **Left-clicking** on either a _category_ or a _row_ will filter that content out of the timeline until you re-click to add it back. **Right-clicking** on either a _category_ or a _row_ will focus on just that item, filtering out the other categories or rows. You can even click and drag a _row_ up/down to reorder it, but note that this reordering only affects you and is _not_ saved for the next time you view the Timeline. The vertical red line indicates the _current_ date & time and can be removed as discussed later in the **Advanced Features** section. Scrolling your mouse wheel will zoom the timeline in/out and the months/day axis will _automatically_ adjust to best display within the available space. You can also configuring the scrolling experience via the advanced options.
+
+{placeholder}
