@@ -28,7 +28,7 @@ The **Advanced Edit** option provides a CSS editor to customize the styles appli
 ![image](https://github.com/user-attachments/assets/9895aaf9-b436-46fa-9755-03359742881f)
 
 > [!WARNING]
-> For the code editor to load you must be able to access the cdn.jsdelivr.net domain. For example, this [monaco-editor page](https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/) needs to be accessible. In the DoD365-Sec tenant this is not a requirement.
+> For the code editor to load you must be able to access either the https://cdnjs.cloudflare.com or https://cdn.jsdelivr.net domains. For example, either [this file from CloudFlare](https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.47.0/min/vs/loader.min.js) or [this file from jsDelivr](https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/package.json) must be able to load in your browser. In the DoD365-Sec tenant this is not a requirement.
 
 ### Rows/Swimlanes
 The _Row name_ that's entered is shown as the _display name_ of the row in the far left section of the Timeline as well as in the box that appears below the Timeline when a row is "toggled off".
@@ -37,25 +37,25 @@ The _Row name_ that's entered is shown as the _display name_ of the row in the f
 
 The _display name_ of the row can be changed using the **Advanced Edit** option which provides an HTML editor that you can use to enter any valid HTML.  The following default template is provided which injects the value of the _Row name_ in place of the {{name}} text.
 
-````
+```html
 <!-- Two curly braces indicates a property/field value will be injected -->
 <div>{{name}}</div>
-````
+```
 
 You can customize this default template or completely replace it with your own custom HTML. For example, to **bold** the name of the row and add a small sub/tag line _below_ the row's name, the following HTML can be used.
 
-````
+```html
 <!-- Two curly braces indicates a property/field value will be injected -->
 <div><b>{{name}}</b></div>
 <div><small>Sub/tag line here</small>
-````
+```
  
 To have a completely different, **bolded** display name shown with an image below the text, the following example can be used:
 
-````
+```html
 <div><b>Configuration events</b></div>  
 <div><img src="/_layouts/images/components.gif" style="width:34px"></div>  
-````
+```
 
 > [!NOTE]
 > Any <script> element that is added for the purpose of trying to inject JavaScript will be ignored/not processed.
@@ -71,17 +71,175 @@ Configure these options to specify the SharePoint lists (and legacy/classic cale
 > [!TIP]
 > For large lists (5,000+ items), you may need to index to your end date field to avoid list view threshold problems
 
-| Field | Explanation |
-| ----- | ----------- |
-| Site URL | Defaults to the current site but can be changed to any site within your home tenant. This should be a link to just _the site itself_, without any _/Lists_ or _/SitePages_ text after the site portion of the URL.<br><br> ℹ️ Connecting to OneDrive site URLs is _not_ supported |
-| List | After entering a valid Site URL that you have read access to, the **List** field will auto-populate with lists and calendars you have read access to.  Within the **Calendars** grouping at the top you'll find SharePoint calendars that were created with the legacy/classic calendar list template. Modern lists, even ones that have a "calendar" view, will appear within the **Lists** grouping.<br><br>ℹ️ As of v.0.5.3, all SharePoint list types should be available to select, including "Custom Grid" |
-| View | After selecting a value for the List field, this **View** field will auto-populate with public views available in that list. This field is optional and leaving it blank will cause all events/items from the list to be queried.  To only query a subset of the items from the specified list, you can select one of the available public views. An advanced option is also available should you either (1) not have any views available, or (2) desire to write the raw CAML query yourself. |
-| Event Title | After selecting a value for the List field, the **Event Title** field will auto-populate with applicable fields to select.  Choose the field that contains the title of the items you want displayed within the Timeline. Note that only certain field types can be selected including _Single line of text_, _Choice_ (single selection), _Lookup_, _User_, and _Calculated_ fields. As of **v0.6.3**, the _Name_ field from document libraries can be selected.<br><br>For ideas on using a Calculated field to change the event title, see these conversations:Customize/Override displayed Event TitlePulling image from event to display it as a small icon near event title on timeline view<br><br>ℹ️ As of **v0.6.0**, the _tooltip_ for this and the following dropdowns will show the _internal name_ of the field in parenthesis if it's different from the display name. For example: "Event Title (Title)" |
-| Start Date | After selecting a value for the List field, the **Start Date** field will auto-populate with applicable fields to select. Choose the field that contains the **Start Date** of the items you want displayed within the Timeline. Note that only _Date and Time_ field types can be selected.<br><br>ℹ️ The timeline calendar converts dates/times to render them in the time zone set on your computer. As a result, you may see events showing with a different time than what you see when viewing the source SharePoint list/calendar. This is due to SharePoint using the time zone set in the site's regional settings. |
-| End Date | After selecting a value for the List field, the **End Date** field will auto-populate with applicable fields to select. This field is _optional_ to account for certain scenarios in which lists may only have a single date for items to be plotted (as a point) on the Timeline.  If applicable, choose the field that contains the **End Date** of the items you want displayed within the Timeline. Note that only _Date and Time_ field types can be selected. |
-| Category | After selecting a value for the List field, the **Category** field will auto-populate with applicable fields to select. Although this field is technically optional, in most cases you should select a valid in order to assign a **Category** (and thus a color) to events/items on the Timeline.  There are different options available as shown by the title of the groupings:<br><br>**Category Field**<br>Selecting a field will use the _value_ of that field to assign the category to each event/item queried from the list.  For example, legacy/classic calendars have a "Category" field with choice options including Anniversary, Business, and Meeting. By selecting this category field, events that were tagged with the _Meeting_ option will have the "Meeting" category colored applied to them.<br><br>ℹ️ Only certain field types can be selected including _Single line of text, Choice, Lookup, User_, and _Calculated_ fields. As of **v0.6.0**, this was expanded to include the multi-select version of these fields in addition to the _Managed Metadata_ field.<br><br>**Static Category**<br>When you want all items queried from the list, for the specified view, to have the same category [color] applied to them, use this section to specify the desired category. |
-| Row/Swimlane | After selecting a value for the List field, the Row/Swimlane field will auto-populate with applicable fields to select. There are different options available as shown by the title of the groupings:<br><br>**Row/Swimlane Field**<br>Selecting a field will use the _value_ of that field to assign the event/item to the identified row by matching on the _Row name_ value. For example, lets assume you have a choice field called "Organization" with options of _AFRICOM, EUCOM_, and _DoD_. By selecting this row/swimlane field, events that were tagged with the _EUCOM_ option will appear within the row/swimlane that has a "EUCOM" Row _name value_.<br><br>ℹ️ As of v0.5.3, you can select _multi-value_ Choice, Lookup, and User fields as well as Single line of text and Calculated fields.<br><br>**Static Row/Swimlane**<br>When you want all items queried from the list, for the specified view, to appear within the same row, use this section to specify the desired row. |
-| Advanced | Provides a JSON editor that lets you configure additional properties/behaviors that do not have a visual user interface for them. The following are the only accepted properties: |
+<table>
+<tr>
+<th>Field</th>
+<th>Explaination</th>
+</tr>
+<tr>
+<td>
+
+Site URL
+
+</td>
+<td>
+
+Defaults to the current site but can be changed to any site within your home tenant. This should be a link to just _the site itself_, without any _/Lists_ or _/SitePages_ text after the site portion of the URL.
+
+> ℹ️ Connecting to OneDrive site URLs is _not_ supported
+
+</td>
+</tr>
+<tr>
+<td>List</td>
+<td>
+
+After entering a valid Site URL that you have read access to, the **List** field will auto-populate with lists and calendars you have read access to.  Within the **Calendars** grouping at the top you'll find SharePoint calendars that were created with the legacy/classic calendar list template. Modern lists, even ones that have a "calendar" view, will appear within the **Lists** grouping.
+
+> [!NOTE]
+> As of **v.0.5.3**, all SharePoint list types should be available to select, including "Custom Grid"
+
+</td>
+</tr>
+<tr>
+<td>View</td>
+<td>
+
+After selecting a value for the List field, this **View** field will auto-populate with public views available in that list. This field is optional and leaving it blank will cause all events/items from the list to be queried.  To only query a subset of the items from the specified list, you can select one of the available public views. An advanced option is also available should you either (1) not have any views available, or (2) desire to write the raw CAML query yourself.
+
+</td>
+</tr>
+<tr>
+<td>Event Title</td>
+<td>
+
+After selecting a value for the List field, the **Event Title** field will auto-populate with applicable fields to select.  Choose the field that contains the title of the items you want displayed within the Timeline. Note that only certain field types can be selected including _Single line of text_, _Choice_ (single selection), _Lookup_, _User_, and _Calculated_ fields. As of **v0.6.3**, the _Name_ field from document libraries can be selected.
+
+> ℹ️ As of **v0.6.0**, the _tooltip_ for this and the following dropdowns will show the _internal name_ of the field in parenthesis if it's different from the display name. For example: "Event Title (Title)"
+
+For ideas on using a Calculated column/field to change the event title, click to expand these sections below:
+
+<details>
+
+<summary><b>Customize/Override Displayed Event Title</b></summary>
+
+<blockquote>
+
+A calculated column can be used display additional information within your event title. It can also be used to render HTML in case you want to selectively change the font color of the title based on some field value. For example, say you have a list like this:
+
+![image](https://github.com/user-attachments/assets/001afe17-808c-4760-bc3f-c273a4879cfd)
+
+The "Title with Status" field is a **Calculated** column that has the following formula which looks at the Status value and outputs the Title wrapped in a <span> element with some CSS to color the text.
+
+> =IF(Status="Completed","<span style='color:blue;'>"&Title&"</span>",IF(Status="Lagging","<span style='color:orange'>"&Title&"</span>",Title))
+
+Then in the **Configure SharePoint Lists** section of the web part you would select to use that field as the _Event Title_.
+
+![image](https://github.com/user-attachments/assets/9bfa06f1-71b3-4ec6-a7d3-794b5306cdcf)
+
+That results in the following display for the events:
+
+![image](https://github.com/user-attachments/assets/9489f91a-0664-4ba9-9329-0b5674321173)
+
+</blockquote>
+
+</details>
+
+<details>
+
+<summary><b>Render an Image with the Event's Title Based on Another Field's Value</b></summary>
+
+<blockquote>
+
+A calculated column can be used render an image with the event's title based on the value of another field. Say you want to render the unit's logo before the event name on the timeline and you have a required choice field named **Unit** that allows a _single_ section with options like:
+
+* 114 SC Bn
+* 21 SC Bde
+* HHC21SCBde
+ 
+Create your unit images to match those names (for example "114 SC Bn**.png**" or **.jpg** but make sure all are the same file extension) and store them all in the same place. It doesn't matter where, but take note of the location and folder you put them in. Lets say you put them all in the **/sites/SomeSite/SiteAssets/UnitLogos/** folder location. You can now create a calculated column and use the below formula example.
+
+> =CONCATENATE("\<img src='**/sites/SomeSite/SiteAssets/UnitLogos/**", [**Unit**],"**.png**' width='**20**' height='**20**'>", [**Title**])
+
+Change the **bolded** items to match your details and then in the Timeline Calendar web part select this calculated column as your Title field in the configure SharePoint Lists area.
+
+You can make these formulas very complicated and do other things such as show event text as ~~striked out~~ or with alternative colors based on the value of several different fields. For example, with fields named _Key Event, Event Type, Unit Category, Modified_, and _Duration_, you could have a formula such as:
+
+> =IF([Key Event]="Yes",CONCATENANTE("\<img src='/sites/SomeSite/SiteAssets/Icons/KeyEvents.png' width='20' height='20'/>","\<b>",[Title],"\</b>"),IF([Event Type]="Canceled",CONCATENANTE("\<s>",[Title],"\</s>"),IF([Event Type]="Tentative",CONCATENATE([Title]," (T)"),IF(AND([Event Type]="Changed",[Modified] > (TODAY()-10)),CONCATENANTE("\<img src='/sites/SomeSite/SiteAssets/Icons/EventChanged.png' width='20' height='20'/>","\<span style='color:green'>",[Title],"\</span>"),IF([Duration]=0,CONCATENANTE("\<img src='/sites/SomeSite/SiteAssets/Icons/",[Unit Category],".png' width='20' height='20'/>",[Title]),[Title]
+)))))
+
+With this you could get results such as the following:
+
+![image](https://github.com/user-attachments/assets/8bebf92f-4ea1-43bb-8639-fa4d578f8075)
+
+</details>
+
+</td>
+</tr>
+<tr>
+<td>Start Date</td>
+<td>
+
+After selecting a value for the List field, the **Start Date** field will auto-populate with applicable fields to select. Choose the field that contains the **Start Date** of the items you want displayed within the Timeline. Note that only _Date and Time_ field types can be selected.
+
+> [!NOTE]
+> The timeline calendar converts dates/times to render them in the time zone set on your computer. As a result, you may see events showing with a different time than what you see when viewing the source SharePoint list/calendar. This is due to SharePoint using the time zone set in the site's regional settings.
+
+</td>
+</tr>
+<tr>
+<td>End Date</td>
+<td>
+
+After selecting a value for the List field, the **End Date** field will auto-populate with applicable fields to select. This field is _optional_ to account for certain scenarios in which lists may only have a single date for items to be plotted (as a point) on the Timeline.  If applicable, choose the field that contains the **End Date** of the items you want displayed within the Timeline. Note that only _Date and Time_ field types can be selected.
+
+</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>
+
+After selecting a value for the List field, the **Category** field will auto-populate with applicable fields to select. Although this field is technically optional, in most cases you should select a valid in order to assign a **Category** (and thus a color) to events/items on the Timeline.  There are different options available as shown by the title of the groupings:
+
+**Category Field**<br>
+Selecting a field will use the _value_ of that field to assign the category to each event/item queried from the list.  For example, legacy/classic calendars have a "Category" field with choice options including Anniversary, Business, and Meeting. By selecting this category field, events that were tagged with the _Meeting_ option will have the "Meeting" category colored applied to them.
+
+> [!NOTE]
+> Only certain field types can be selected including _Single line of text, Choice, Lookup, User_, and _Calculated_ fields. As of **v0.6.0**, this was expanded to include the multi-select version of these fields in addition to the _Managed Metadata_ field.
+
+**Static Category**<br>
+When you want all items queried from the list, for the specified view, to have the same category [color] applied to them, use this section to specify the desired category.
+
+</td>
+</tr>
+<td>Row/Swimlane</td>
+<td>
+
+After selecting a value for the List field, the Row/Swimlane field will auto-populate with applicable fields to select. There are different options available as shown by the title of the groupings:
+
+**Row/Swimlane Field**<br>
+Selecting a field will use the _value_ of that field to assign the event/item to the identified row by matching on the _Row name_ value. For example, lets assume you have a choice field called "Organization" with options of _AFRICOM, EUCOM_, and _DoD_. By selecting this row/swimlane field, events that were tagged with the _EUCOM_ option will appear within the row/swimlane that has a "EUCOM" Row _name value_.
+
+> [!NOTE]
+> As of **v0.5.3**, you can select _multi-value_ Choice, Lookup, and User fields as well as Single line of text and Calculated fields.
+
+**Static Row/Swimlane**<br>
+When you want all items queried from the list, for the specified view, to appear within the same row, use this section to specify the desired row.
+
+</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>
+
+Provides a JSON editor that lets you configure additional properties/behaviors that do not have a visual user interface for them. The following are the only accepted properties:
+
+> [!WARNING]
+> Only valid JSON is accepted; when errors (identified with a red squiggly line) are present, any changes you've made will not be saved
+
+</td>
+</tr>
+</table>
 
 | Name | Type | Default value | Description |
 | ---- | ---- | ------------- | ----------- |
@@ -130,10 +288,10 @@ Enter an <a target="_blank" href="https://learn.microsoft.com/en-us/graph/filte
 </tr>
 <tr>
 <td>
-categories/any(c:c eq '<b>Green category</b>')
+categories/any(c:c eq '<b>Green</b>')
 </td>
 <td>
-Queries only events tagged with the category name: <b>Green category</b>
+Queries only events tagged with the category name: <b>Green</b>
 </td>
 </tr>
 <tr>
@@ -270,13 +428,126 @@ Adding to the above, another example below adds mappings for the categories fi
 </tr>
 </table>
 
-{placeholder}
-<details>
+One final aspect of the Outlook Calendars feature to understand is the "Charm/Icon" field. This is a special field that was internally created (via this web part) to make it easier to access this value (it is not listed in the [event resource type](https://learn.microsoft.com/en-us/graph/api/resources/event) documentation). Furthermore, this field can _only_ be set using **Outlook Online/OWA** as it has not yet been incorporated into the Outlook _desktop_ client. It is set by clicking on the "event charm" icon shown to the left of the title field.
 
-<summary>Some Advanced editor properties:</summary>
+![image](https://github.com/user-attachments/assets/5c0f27dd-70b8-44bf-b4be-1f1498f8ca62)
 
-### Header here
+The majority of the bottom row's icons have been crossed out because the value of these icons is _not_ returned by the Graph API (which is used by the timeline to query the data). Furthermore, there are _additional_ icons/charms that do not appear in the _visible selector_ list (shown above). For these icons their value must be **typed** into the title field for them to be selected. The following chart identifies the available icons with their associated Graph API value. You can use the advanced **fieldValueMappings** property (explained above) to map these values to more preferred values to display in the timeline. Note that when values in the below table are shown **bolded**, they do _not_ exactly match the display name. If indicated in the "Shown in Picker" column below that the icon is _not_ shown within the _visible selector_ (the above screenshot), it must be **typed** into the title field to be selected.
 
-Details
+| Icon | Display/Typed Name | Graph API Value | Shown in Picker |
+| ---- | ------------------ | --------------- | --------------- |
+| ![image](https://github.com/user-attachments/assets/2da614f8-8dd5-4781-a09d-59f7fa08d73f) | Cat | Cat | |
+| ![image](https://github.com/user-attachments/assets/028ef85e-9852-4286-8d1f-5c7c079feb27) | Dog | Dog | |
+| ![image](https://github.com/user-attachments/assets/651c91d5-d60d-417a-bcbc-bfebfbbca467) | Plane | Plane | ✅ |
+| ![image](https://github.com/user-attachments/assets/66f0de42-15ed-4025-a88d-c448e2e2c808) | **Note** | **Document1** | ✅ |
+| ![image](https://github.com/user-attachments/assets/ab89ad11-8282-4dd9-beb0-612d45589a52) | **First aid** | **FirstAid** | ✅ |
+| ![image](https://github.com/user-attachments/assets/102d869d-7e4b-4023-9b9b-53045e1e7540) | Trophy | Trophy | ✅ |
+| | _Finish this..._ | | |
 
-</details>
+### Visualization Settings
+The options presented in this section affect how the Timeline is rendered/visualized and can be easily toggled on/off. Note that the "_Set a fixed height to available page size_" option may need to be enabled if you set the "verticalScroll" JSON visualization property to true.
+
+### Date Settings
+These final options control the initial view of the Timeline when first rendered on the page as well as the "bounds" for how far to the left (past) and right (future) users can pan/zoom.
+
+## Advanced Features
+
+Within **Page 2** of the settings panel you'll find several advanced settings available.
+
+> [!WARNING]
+> For the code editor to load you must be able to access the cdn.jsdelivr.net domain. For example, this https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/ monaco-editor page needs to be accessible. In the DoD365-Sec tenant this is not a requirement.
+
+### Edit Timeline visualization properties
+
+The Timeline Calendar uses the vis.js visualization module to render the base timeline. You can refer to the vis.js [Timeline configuration options](https://visjs.github.io/vis-timeline/docs/timeline/#Configuration_Options) page for all available options, but note that only _String, Number, Boolean_, and _Object_ entries are valid JSON property values.  As an example, here's just a small portion of the properties you can define/change:
+
+````
+{
+  "showCurrentTime": true,
+  "orientation": {
+      "axis": "both"
+  },
+  "verticalScroll": true,
+  "zoomKey": "ctrlKey"
+}
+````
+
+## Customize the hover-over tooltip
+When hovering your mouse over events/items on the Timeline, a tooltip is displayed showing certain field/column values from the underlying list/calendar.  This tooltip can be customized and uses the [Handlebars Language](https://handlebarsjs.com/guide/#language-features) for processing the HTML template.  The main point to understand is that field values are dynamically inserted into the tooltip when surrounded by _double_ curly braces.  For fields (like Description) that have HTML content, you must use _three_ curly braces to prevent escaping HTML characters.  Additionally, the _internal name_ of the field must be used which may not match the display name you see within SharePoint or Outlook.
+
+As shown within the default template that appears when clicking to edit the tooltip, there are also some special "handlers" available for processing field values:
+
+| Handler | Description |
+| ------- | ----------- |
+| date | Formats a date field value in the format "2023-10-31 08:30:00" |
+| limit | Shortens _potentially_ long text to prevent the tooltip from growing too large |
+| yesNo | Available in **v0.5.3**: Formats a "1" and "0" response from a Yes/No field as "Yes" and "No" |
+
+As of **v0.6.0**, you can find the _internal name_ of your SharePoint fields by hovering over the fields within the dropdown lists. If the internal name does not match the display name, it will be shown in parenthesis after the display name. For example: Swimlane (Organization)
+
+![image](https://github.com/user-attachments/assets/896fe1b4-ff19-4dd8-b989-49bd4d732d61)
+
+If the field you need to find is not showing up (or you are running less than v0.6.0), you can also use the SharePoint REST API to find the internal name. Simply use the following URL format, replacing the blue placeholders, and access the URL in your browser.
+
+> https://**{Site URL}**/_api/lists/getByTitle('**Display name of list**')/fields/getByTitle('**Display name of field**')/InternalName
+
+You'll see a text/XML response showing the **internal name** of the field you specified ("Organization" in the below example).
+
+> \<d:InternalName xmlns:d="http:\//schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http:&#58;//schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:georss="http:\//www.georss.org/georss" xmlns:gml="http:&#58;//www.opengis.net/gml">**Organization**\</d:InternalName>
+
+For Outlook calendars (added in **v0.6.0**), several [event resource type](https://learn.microsoft.com/en-us/graph/api/resources/event) properties have automatically been mapped to fields specified in the default tooltip template to make it easier to integrate with SharePoint calendar data sources. The following table lists these mappings.
+
+| Outlook/Event Property | Tooltip Template Value |
+| ---------------------- | ---------------------- |
+| location | Location |
+| categories | Category |
+| body | Description |
+| organizer | Author |
+| createdDateTime | Created |
+| lastModifiedDateTime | Modified |
+
+### Add custom CSS overrides
+The final configuration option enables you to add any custom CSS you want to alter how things are rendered.  For example, if you want the display name box content for each row to be centered instead of left justified, rather than duplicating the CSS to do that within each row’s advanced settings area, you can instead write your own CSS override as shown in this default/initial example.
+
+````
+.vis-labelset .vis-label {
+    text-align: center;
+}
+````
+
+To change the color of the background _weekend_ boxes, you can override the CSS using this example:
+
+````
+.vis-item.weekend {
+  background-color:#ebebeb;
+  border:#ebebeb;
+}
+````
+
+## About section
+
+The final **Page 3** of the settings panel doesn't actually provide any _configurable_ settings, but instead provides information about the web part that can be useful for troubleshooting as shown below. As of **v0.6.0**, it also includes a listing of [tenant approved] "Graph API Scopes" that can be useful in troubleshooting the Outlook calendar integration functionality. Ideally you would see something like the following which indicates the minimum needed scopes/permissions have been approved to enable full functionality within the Timeline Calendar:
+
+<blockquote>
+
+**Reference & Support**
+
+Shares links to this GitHub repo and more.
+
+**Web Part Version**
+
+Current version of the loaded web part
+
+**Web Part Instance ID**
+
+GUID of this loaded web part instance
+
+**Author**
+
+Details for the current author(s).
+
+**Graph API Scopes (Tenant Approved)**
+
+Calendars.Read.Shared, Group.Read.All, User.Read, User.Read.All
+
+</blockquote>
