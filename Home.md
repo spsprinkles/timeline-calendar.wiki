@@ -5,7 +5,7 @@ The Timeline Calendar web part can pull in data from multiple sources and render
 
 # User/Setup Guide
 
-For detailed documentation see the [user/setup guide](user-guide).
+For detailed documentation see the [user/setup guide](User-Guide).
 
 # Support/Help
 
