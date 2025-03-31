@@ -86,7 +86,8 @@ Site URL
 
 Defaults to the current site but can be changed to any site within your home tenant. This should be a link to just _the site itself_, without any _/Lists_ or _/SitePages_ text after the site portion of the URL.
 
-> ℹ️ Connecting to OneDrive site URLs is _not_ supported
+> [!NOTE]
+> Connecting to OneDrive site URLs is _not_ supported
 
 </td>
 </tr>
@@ -115,7 +116,8 @@ After selecting a value for the List field, this **View** field will auto-popu
 
 After selecting a value for the List field, the **Event Title** field will auto-populate with applicable fields to select.  Choose the field that contains the title of the items you want displayed within the Timeline. Note that only certain field types can be selected including _Single line of text_, _Choice_ (single selection), _Lookup_, _User_, and _Calculated_ fields. As of **v0.6.3**, the _Name_ field from document libraries can be selected.
 
-> ℹ️ As of **v0.6.0**, the _tooltip_ for this and the following dropdowns will show the _internal name_ of the field in parenthesis if it's different from the display name. For example: "Event Title (Title)"
+> [!NOTE]
+> As of **v0.6.0**, the _tooltip_ for this and the following dropdowns will show the _internal name_ of the field in parenthesis if it's different from the display name. For example: "Event Title (Title)"
 
 For ideas on using a Calculated column/field to change the event title, click to expand these sections below:
 
@@ -407,19 +409,7 @@ There are no mappings by default. To map/change the value of fields to a differe
 
 Adding to the above, another example below adds mappings for the categories field so that you "change" the colored categories (from M365 Group calendars) to match more desired values:
 
-````
-"fieldValueMappings": {
-   "showAs": {
-        "oof": "Out of Office",
-        "free": "Free",
-        "busy": "Busy"
-    },
-    "categories": {
-        "Blue category": "Admin",
-        "Green category": "Meeting"
-    }
-}
-````
+<pre lang="json">"fieldValueMappings": {&#13;   "showAs": {&#13;      "oof": "Out of Office",&#13;      "free": "Free",&#13;      "busy": "Busy"&#13;   },&#13;   "categories": {&#13;      "Blue category": "Admin",&#13;      "Green category": "Meeting"&#13;   }&#13;}</pre>
 
 > [!NOTE]
 > These mappings also apply to the field values when displayed in the tooltip.
@@ -442,7 +432,33 @@ The majority of the bottom row's icons have been crossed out because the value o
 | ![image](https://github.com/user-attachments/assets/66f0de42-15ed-4025-a88d-c448e2e2c808) | **Note** | **Document1** | ✅ |
 | ![image](https://github.com/user-attachments/assets/ab89ad11-8282-4dd9-beb0-612d45589a52) | **First aid** | **FirstAid** | ✅ |
 | ![image](https://github.com/user-attachments/assets/102d869d-7e4b-4023-9b9b-53045e1e7540) | Trophy | Trophy | ✅ |
-| | _Finish this..._ | | |
+| ![image](https://github.com/user-attachments/assets/3b9c2125-ae3a-4176-b5ad-af8e2b94715d) | Home | Home | ✅ |
+| ![image](https://github.com/user-attachments/assets/f2e51125-7e84-4316-8303-5cbf6e36a65e) | Pill | Pill | ✅ |
+| ![image](https://github.com/user-attachments/assets/1dd61084-0e8b-40bb-942f-6ed99d006f5b) | Luggage | Luggage | ✅ |
+| ![image](https://github.com/user-attachments/assets/8c7e22fe-9c2f-4711-a225-96bdd68e9364) | Cup | Cup | |
+| ![image](https://github.com/user-attachments/assets/d996d6c6-2f29-427a-a3a0-918b3d024f17) | Group | Group | ✅ |
+| ![image](https://github.com/user-attachments/assets/8858169e-bb4c-4693-ba6a-6ac2c4ab3d3e) | Timer | Timer | ✅ |
+| ![image](https://github.com/user-attachments/assets/6dd9dac0-6261-425a-9b4b-3a6b228e25fc) | Music | Music | ✅ |
+| ![image](https://github.com/user-attachments/assets/8f90b857-d97d-402e-b590-e3ddeb9acd9e) | Shopping | Shopping | |
+| ![image](https://github.com/user-attachments/assets/5e4c3c81-783f-45e3-9126-e281685b1f84) | Car | Car | ✅ |
+| ![image](https://github.com/user-attachments/assets/678366d2-eafc-4fbd-905f-d021367e321b) | Star | Star | ✅ |
+| ![image](https://github.com/user-attachments/assets/3292c1c7-6ceb-4414-8f3d-cfa1de3da25a) | **Document** | **Document2** | |
+| ![image](https://github.com/user-attachments/assets/4a5cd6b7-abcb-4805-9263-f78d67ea5882) | Person | Person | ✅ |
+| ![image](https://github.com/user-attachments/assets/f0a60286-2311-4868-9e8f-6b1734857430) | Balloon | Balloon | ✅ |
+| ![image](https://github.com/user-attachments/assets/4a0efcf1-d04e-408b-b43f-8ec6159ae3dc) | **Fork knife** | **ForkKnife** | ✅ |
+| ![image](https://github.com/user-attachments/assets/6c42d88e-1c0f-4d4f-bcee-9c2cc22a2dd6) | Heart | Heart | ✅ |
+| ![image](https://github.com/user-attachments/assets/a742b7d8-e295-4611-b392-e5aeefe35a5b) | Soccer | Soccer | ✅ |
+| ![image](https://github.com/user-attachments/assets/c569365a-2554-4a5e-8e56-79bd4b23e823) | Movie | Movie | ✅ |
+| ![image](https://github.com/user-attachments/assets/a41aa008-86a3-4057-969f-b0e61e8af3cf) | Chart | Chart | |
+| ![image](https://github.com/user-attachments/assets/94f985fb-fdad-421b-9f05-fff58c9f94c3) | Books | Books | ✅ |
+| ![image](https://github.com/user-attachments/assets/6d4cdc6a-7c25-4f7c-a234-acd333717097) | Cake | Cake | ✅ |
+| ![image](https://github.com/user-attachments/assets/57f1a668-9b44-424e-8069-b0c1826156e8) | **TV** | **Tv** | ✅ |
+| ![image](https://github.com/user-attachments/assets/6436d3a0-c238-42f2-94fa-3132e69678d6) | Travel | Travel | |
+| ![image](https://github.com/user-attachments/assets/404a42a2-2cea-4c74-ae4f-d93528fd40a0) | **Package delivery** | **PackageDelivery** | ✅ |
+| ![image](https://github.com/user-attachments/assets/d9c92c7b-0a2b-40ca-a0b4-2103a6600eb6) | Promotion | Promotion | |
+| ![image](https://github.com/user-attachments/assets/028cfd14-cdf3-427b-a409-cc086f3202f0) | Event | Event | ✅ |
+| ![image](https://github.com/user-attachments/assets/b0248c53-01f2-4532-8784-1255b8a27e60) | Hotel | Hotel | |
+| ![image](https://github.com/user-attachments/assets/13b7fd2e-07e3-42f1-89f5-e45845d95e0b) | **Credit card** | **CreditCard** | ✅ |
 
 ### Visualization Settings
 The options presented in this section affect how the Timeline is rendered/visualized and can be easily toggled on/off. Note that the "_Set a fixed height to available page size_" option may need to be enabled if you set the "verticalScroll" JSON visualization property to true.
@@ -455,13 +471,13 @@ These final options control the initial view of the Timeline when first rendered
 Within **Page 2** of the settings panel you'll find several advanced settings available.
 
 > [!WARNING]
-> For the code editor to load you must be able to access the cdn.jsdelivr.net domain. For example, this https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/ monaco-editor page needs to be accessible. In the DoD365-Sec tenant this is not a requirement.
+> For the code editor to load you must be able to access either the https://cdnjs.cloudflare.com or https://cdn.jsdelivr.net domains. For example, either [this file from CloudFlare](https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.47.0/min/vs/loader.min.js) or [this file from jsDelivr](https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/package.json) must be able to load in your browser. In the DoD365-Sec tenant this is not a requirement.
 
 ### Edit Timeline visualization properties
 
 The Timeline Calendar uses the vis.js visualization module to render the base timeline. You can refer to the vis.js [Timeline configuration options](https://visjs.github.io/vis-timeline/docs/timeline/#Configuration_Options) page for all available options, but note that only _String, Number, Boolean_, and _Object_ entries are valid JSON property values.  As an example, here's just a small portion of the properties you can define/change:
 
-````
+```json
 {
   "showCurrentTime": true,
   "orientation": {
@@ -470,9 +486,9 @@ The Timeline Calendar uses the vis.js visualization module to render the base ti
   "verticalScroll": true,
   "zoomKey": "ctrlKey"
 }
-````
+```
 
-## Customize the hover-over tooltip
+### Customize the hover-over tooltip
 When hovering your mouse over events/items on the Timeline, a tooltip is displayed showing certain field/column values from the underlying list/calendar.  This tooltip can be customized and uses the [Handlebars Language](https://handlebarsjs.com/guide/#language-features) for processing the HTML template.  The main point to understand is that field values are dynamically inserted into the tooltip when surrounded by _double_ curly braces.  For fields (like Description) that have HTML content, you must use _three_ curly braces to prevent escaping HTML characters.  Additionally, the _internal name_ of the field must be used which may not match the display name you see within SharePoint or Outlook.
 
 As shown within the default template that appears when clicking to edit the tooltip, there are also some special "handlers" available for processing field values:
@@ -487,7 +503,7 @@ As of **v0.6.0**, you can find the _internal name_ of your SharePoint fields by 
 
 ![image](https://github.com/user-attachments/assets/896fe1b4-ff19-4dd8-b989-49bd4d732d61)
 
-If the field you need to find is not showing up (or you are running less than v0.6.0), you can also use the SharePoint REST API to find the internal name. Simply use the following URL format, replacing the blue placeholders, and access the URL in your browser.
+If the field you need to find is not showing up (or you are running less than v0.6.0), you can also use the SharePoint REST API to find the internal name. Simply use the following URL format, replacing the **bold placeholders**, and access the URL in your browser.
 
 > https://**{Site URL}**/_api/lists/getByTitle('**Display name of list**')/fields/getByTitle('**Display name of field**')/InternalName
 
@@ -509,24 +525,244 @@ For Outlook calendars (added in **v0.6.0**), several [event resource type](https
 ### Add custom CSS overrides
 The final configuration option enables you to add any custom CSS you want to alter how things are rendered.  For example, if you want the display name box content for each row to be centered instead of left justified, rather than duplicating the CSS to do that within each row’s advanced settings area, you can instead write your own CSS override as shown in this default/initial example.
 
-````
+```css
 .vis-labelset .vis-label {
     text-align: center;
 }
-````
+```
 
 To change the color of the background _weekend_ boxes, you can override the CSS using this example:
 
-````
+```css
 .vis-item.weekend {
   background-color:#ebebeb;
   border:#ebebeb;
 }
-````
+```
+
+For ideas on leveraging the custom CSS overrides section, click to expand these sections below:
+
+<details>
+
+<summary><b>Common CSS classes you may want to override</b></summary>
+
+<blockquote>
+
+### Current time vertical bar
+
+To change the color of the "current time" vertical bar, you can override this CSS class:
+
+```css
+.vis-current-time {
+  width:4px;
+  background-color: orange;
+}
+```
+
+### Allow holiday text to overflow
+
+By default, the text entered for a holiday may not be fully visible depending on your zoom level. For example, the "Veteran's Day" text for this holiday row is cut off.<br>
+![image](https://github.com/user-attachments/assets/59b3200f-4674-4572-9c66-acdc8e8a71e0)
+
+You can allow holiday text to overflow outside of it's bar by using this CSS override:
+
+```css
+.vis-item.vis-background .vis-item-overflow {
+  overflow: visible;
+}
+```
+
+However, note that if you have another holiday shortly after another one, this will cause their text to overflow on top of each other:<br>
+![image](https://github.com/user-attachments/assets/9bcb89b7-d33d-41a2-afb6-f74a408a2b58)
+
+If enabling this holiday text overflow, you may also need to add this CSS to ensure the holiday text is rendered on top of weekend bars:
+
+```css
+/* Force the background holiday items to appear on top */
+.vis-item.vis-background.Holiday {
+  z-index: 1;
+}
+```
+
+### Rotate holiday text
+
+Instead of using the above overflow options, you may choose to have the holiday text be rotated so it reads vertically. However, just as with the above, you will also see event text overlapping the vertical holiday text. Note that this CSS example assumes "Holiday" is your CSS class name:
+
+```css
+div.vis-background div.Holiday {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  /* Optional changes */
+  border:3px solid black;
+}
+```
+
+![image](https://github.com/user-attachments/assets/104485c5-27f4-4f9d-8a05-8dc2f7870609)
+
+### Alternating row/swimlane colors
+
+This will make your rows/swimlanes have alternating background colors, similar to an Excel table:
+
+```css
+.vis-panel .vis-content .vis-labelset .vis-label:nth-child(even),  
+.vis-panel .vis-content .vis-itemset .vis-foreground .vis-group:nth-child(even) {  
+  background-color: bisque;  
+}
+```
+### Apply specific background colors to rows/swimlanes
+
+In order to apply _specific_ background colors, you first need to open the Configure Rows/Swimlanes pane and enter a name for the _CSS Class_ to apply to the row:<br>
+![image](https://github.com/user-attachments/assets/f92db24a-fbf8-4797-b28c-2294273fc4b9)
+
+Then within the _custom CSS overrides_ area you can define this CSS class (note there is the dot before the class name):
+
+```css
+.lightYellowRow {
+  background-color:khaki;
+}
+```
+
+This will result in applying that background color to the specified rows(s):<br>
+![image](https://github.com/user-attachments/assets/2bd849ee-74de-420d-99dd-257a76722ce2)
+
+</blockquote>
+
+</details>
+
+<details>
+
+<summary><b>Apply a "dark theme"</b></summary>
+
+<blockquote>
+
+You can use the following as a starter point for changing the Timeline Calendar to display in more of a "dark theme":
+
+```css
+/* Legend Boxes - Text Color */
+.legendBox.vis-item.vis-range {
+  color: gray;
+}
+
+/* Date Header - Text Color */
+.vis-time-axis .vis-text{
+  color: white;
+}
+
+/* Date Header - Make Weekend Text Color Lighter */
+.vis-time-axis .vis-text.vis-saturday,
+.vis-time-axis .vis-text.vis-sunday {
+  color: gray;
+}
+
+/* Grid - Background Color of Entire Timeline */
+div.vis-timeline div.vis-panel.vis-background:first-child {
+  background-color:black;
+}
+/* (Alternate method) Grid - Background Color Including Date Header */
+/*.vis-time-axis {
+  background-color: black;
+}*/
+
+/* Row Header - Text and Background */
+.vis-labelset .vis-label { 
+  color: white; 
+  background-color: black;
+}
+
+/* Grid - Vertical Lines */
+.vis-time-axis .vis-grid.vis-minor { 
+  border-color: rgb(100, 100, 100); 
+} 
+
+/* Grid - Change Timeline Calendar Weekend Background Color */
+.vis-item.weekend {
+  background-color: gray;
+}
+/* or instead of the above, use this alternative */
+/*************************************************/
+/* Grid - Set Timeline Calendar Weekend Background Color */
+/*.vis-item.weekend {
+  background-color: rgb(0, 0, 0, 0);
+}*/
+/* Grid - Set vis.js Weekend Background Color */
+/*.vis-time-axis .vis-grid.vis-saturday,
+.vis-time-axis .vis-grid.vis-sunday {
+  background: gray;
+}*/
+/*************************************************/
+
+/* Use only if you want to overwrite the text of all events */
+/*.vis-item-content {
+  color: gray
+}*/
+
+/* Event Points/Dots - Text Color */
+/* Only works when "Single day events show as a point/dot" setting is On */
+.vis-timeline .vis-item.vis-point { 
+  color: white; 
+}
+
+/* Set all vertical divider lines to same color */
+.vis-timeline, .vis-panel.vis-bottom, .vis-panel.vis-center, .vis-panel.vis-left, .vis-panel.vis-right, .vis-panel.vis-top {
+    border-color: dimgray;
+}
+```
+
+</blockquote>
+
+</details>
+
+<details>
+
+<summary><b>Vertically center the row/swimlane text</b></summary>
+
+<blockquote>
+
+By default, the text/name of rows/swimlanes aligns _to the top_. To _vertically center_ this text you can override this CSS class:
+
+```css
+.vis-left .vis-labelset .vis-label {  
+  display:flex;  
+  align-items:center;  
+}
+```
+
+Which will result in this:<br>
+![image](https://github.com/user-attachments/assets/390b7900-b065-48af-99eb-6c2763fa5fd7)
+
+</blockquote>
+
+</details>
+
+<details>
+
+<summary><b>Use an icon instead of a dot for single-day events</b></summary>
+
+<blockquote>
+
+By default, single-day events will render with a dot colored by the applicable category. To change this dot to an icon you can override this CSS class (replace the _/_layouts/images/star.png_ URL with your own if needed):
+
+```css
+/* Use a star instead of a circle/dot for "Category 2" events */  
+.vis-item.Category2.vis-dot {  
+  background: url("/_layouts/images/star.png") no-repeat;  
+  background-color: transparent;  
+  border-color: transparent;  
+  border-radius: 0px;  
+  border: 0px;  
+  padding: 0;  
+  width: 15px;  
+  height: 15px;  
+}  
+```
+
+</blockquote>
+
+</details>
 
 ## About section
 
-The final **Page 3** of the settings panel doesn't actually provide any _configurable_ settings, but instead provides information about the web part that can be useful for troubleshooting as shown below. As of **v0.6.0**, it also includes a listing of [tenant approved] "Graph API Scopes" that can be useful in troubleshooting the Outlook calendar integration functionality. Ideally you would see something like the following which indicates the minimum needed scopes/permissions have been approved to enable full functionality within the Timeline Calendar:
+The final **Page 3** of the settings panel doesn't actually provide any _configurable_ settings, but instead provides information about the web part that can be useful for troubleshooting as shown below. As of **v0.6.0**, it also includes a listing of [tenant approved] "Graph API Scopes" that can be useful in troubleshooting the Outlook calendar integration functionality. Ideally you would see something like the following which indicates the _minimum_ needed scopes/permissions to enable full functionality within the Timeline Calendar:
 
 <blockquote>
 
