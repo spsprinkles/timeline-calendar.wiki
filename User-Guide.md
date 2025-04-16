@@ -1,17 +1,14 @@
-# Introduction
-In this article you'll learn to use the **Timeline Calendar** web part, including both it's _basic_ and _advanced_ features.
-
-# Timeline Features
+# Timeline Structure
 After adding the web part to a page you'll see some of it's basic structural elements. Above the timeline itself is the legend with the filterable **Categories** that you configure. On the left of the timeline are _optional_ **Rows** (or swim lanes) that you can configure. **Left-clicking** on either a _category_ or a _row_ will filter that content out of the timeline until you re-click to add it back. **Right-clicking** on either a _category_ or a _row_ will focus on just that item, filtering out the other categories or rows. You can even click and drag a _row_ up/down to reorder it, but note that this reordering only affects you and is _not_ saved for the next time you view the Timeline. The vertical red line indicates the _current_ date & time and can be removed as discussed later in the **Advanced Features** section. Scrolling your mouse wheel will zoom the timeline in/out and the months/day axis will _automatically_ adjust to best display within the available space. You can also configuring the scrolling experience via the advanced options.
 
 ![image](https://github.com/user-attachments/assets/11c8cef5-d196-408d-a146-efa662676b13)
 
 As with any web part in SharePoint, clicking on the edit icon (shown outside of the web part after clicking _within_ the web part to enable that surrounding interface) will open a properties pane on the right side of the screen.  This pane is organized into multiple "pages" with each page containing various settings/options.  Beginning with **Page 1**:
 
-## Basic Settings
+# Basic Settings
 Here you configure the Categories, Rows, and Lists which combined produce the timeline visualization.
 
-### Categories
+## Categories
 Entries you define here will be shown within the legend above the Timeline, unless you uncheck the _Visible_ box.  All options within the _Basic Settings_ area provide a similarly structured interface, so it's helpful to learn the basics of this component.  The _numbered dropdowns_ on the left enable you to _reorder_ the entries.  Field names marked with a red asterisk* indicate the field is required.  If such a field does not contain a valid entry, changes to that row will not be saved.  This will be indicated by the circle "**i**" icon (at the far right of the row) turning **red**, and when clicked it will reveal details of the problematic fields.  Existing rows can be deleted by clicking on the "**X**" icon at the far right of the row and new rows can be added by clicking on the "**+**" icon within the grey-colored row at the bottom of the table.
 
 > [!IMPORTANT]
@@ -30,7 +27,7 @@ The **Advanced Edit** option provides a CSS editor to customize the styles appli
 > [!WARNING]
 > For the code editor to load you must be able to access either the https://cdnjs.cloudflare.com or https://cdn.jsdelivr.net domains. For example, either [this file from CloudFlare](https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.47.0/min/vs/loader.min.js) or [this file from jsDelivr](https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/package.json) must be able to load in your browser. In the DoD365-Sec tenant this is not a requirement.
 
-### Rows/Swimlanes
+## Rows/Swimlanes
 The _Row name_ that's entered is shown as the _display name_ of the row in the far left section of the Timeline as well as in the box that appears below the Timeline when a row is "toggled off".
 
 ![image](https://github.com/user-attachments/assets/f0f826fc-69f8-4ad7-a18a-b831852507ff)
@@ -58,14 +55,14 @@ To have a completely different, **bolded** display name shown with an image belo
 ```
 
 > [!NOTE]
-> Any <script> element that is added for the purpose of trying to inject JavaScript will be ignored/not processed.
+> Any \<script\> element that is added for the purpose of trying to inject JavaScript will be ignored/not processed.
 
 As of **v0.6.0**, the _CSS Class_ field is available for you to specify a valid CSS class name that will be assigned to the row. Referring to the **Advanced Features** section below to add custom CSS _to the page_, you can add a CSS class definition with your specified name and include any styles you desire for that specific row. This can be useful, for example, if you want to color an entire row differently from the others.
 
-## Data Source Settings
+# Data Source Settings
 As of **v0.6.0**, the _existing_ SharePoint lists configurations were moved into this section along with a _newly_ added Outlook calendars configuration.
 
-### SharePoint Lists (and calendars)
+## SharePoint Lists (and calendars)
 Configure these options to specify the SharePoint lists (and legacy/classic calendars) you want to render in the timeline.
 
 > [!TIP]
@@ -243,18 +240,171 @@ Provides a JSON editor that lets you configure additional properties/behaviors t
 </tr>
 </table>
 
-| Name | Type | Default value | Description |
-| ---- | ---- | ------------- | ----------- |
-| **visible** | Boolean | _true_ | If set to _false_, the specified list & view will _not_ be queried for events/items. |
-| **camlFilter** | String | _null_ | In situations where you cannot create a view for the subset of data you want out of a list/calendar (such as in cases when you only have read access), you can specify the underlying [CAML query](https://learn.microsoft.com/en-us/sharepoint/dev/schema/query-schema) that should be used to query the list. For example:<br>````"<Eq><FieldRef Name='Post_x0020_in_x0020_LRC'/><Value Type='Text'>Yes</Value></Eq>"```` |
-| **dateInUtc** | Boolean | _true_ | By default, SharePoint will return date fields in ISO 8601 UTC format (ex: "2023-10-31T08:30:00Z") which ensures the original time [zone] is factored in when converting the date/time to that of the current user's machine. If this property is set to _false_, SharePoint will not return dates in UTC/Zulu time (ex: "2023-10-31 08:30:00") which can result in different event times as the date/time value is treated as already being in the current user's time zone. |
-| **extendEndTimeAllDay** | Boolean | _true_ | Added as of **v0.6.0**, by default this affects lists (not classic calendars) by causing the _End Date_ field's value to be set to the _end_ of the day. The rational for this is that if you have a two day event (for example), you expect the event to last for the entire end of the last day. If no time value is specified for the end date, SharePoint returns that date value as the _start_ of the day, and thus the timeline would not show the event as lasting that entire day. If you want to use the exact date/time value that SharePoint provides, set this property to _false_.
-| **multipleCategories** | String | _"useFirst"_ | Added as of **v0.6.0**, by default this causes the _first_ value of a _multi-select_ category field to be used in assigning the category to the item. The alternate value is _"useLast"_. |
-| **fieldValueMappings** | Object | _null_ | Added as of **v0.6.3**, by default there are no mappings. To map/change the value of fields to a different value, you can specify an object with properties for the _field name_ to map ("Category" in the below example) with an object value that defines the desired mappings. The following example specifies mappings for the _Category_ field so that the "Admin Event", "Cdr Priority", and "Free Day" values are instead shown with more desired values:<br><pre lang="json">"fieldValueMappings": {&#13;   "Category": {&#13;      "Admin Event": "Administrative",&#13;      "Cdr Priority": "Unit Function",&#13;      "Free Day": "Holiday"&#13;   }&#13;}</pre> |
-| **showFolderView** | Boolean | _false_ | Added as of **v0.6.3**, by default document library events when clicked will open the display form. For scenarios where folders or document sets are used, setting this to _true_ will instead open the folder view that shows the files contained within the folder/document set. |
-| **limitHolidayToRow** | Boolean | _false_ | Added as of **v0.6.3** in which the default behavior was changed to now render holiday category events as background event bars across all rows even when a row is specified. This behavior can be altered by setting the value to _true_ to force the holiday event background bars to be scoped to the specified row. |
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Default value</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>
 
-### Outlook Calendars
+**visible**
+
+</td>
+<td>Boolean</td>
+<td>
+
+_true_
+
+</td>
+<td>
+
+If set to _false_, the specified list & view will _not_ be queried for events/items.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**camlFilter**
+
+</td>
+<td>String</td>
+<td>
+
+_null_
+
+</td>
+<td>
+
+In situations where you cannot create a view for the subset of data you want out of a list/calendar (such as in cases when you only have read access), you can specify the underlying [CAML query](https://learn.microsoft.com/en-us/sharepoint/dev/schema/query-schema) that should be used to query the list. For example:
+> \<Eq>\<FieldRef Name='Post_x0020_in_x0020_LRC'/>\<Value Type='Text'>Yes\</Value>\</Eq>"
+
+</td>
+</tr>
+<tr>
+<td>
+
+**dateInUtc**
+
+</td>
+<td>Boolean</td>
+<td>
+
+_true_
+
+</td>
+<td>
+
+By default, SharePoint will return date fields in ISO 8601 UTC format (ex: "2023-10-31T08:30:00Z") which ensures the original time [zone] is factored in when converting the date/time to that of the current user's machine. If this property is set to _false_, SharePoint will not return dates in UTC/Zulu time (ex: "2023-10-31 08:30:00") which can result in different event times as the date/time value is treated as already being in the current user's time zone.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**extendEndTimeAllDay**
+
+</td>
+<td>Boolean</td>
+<td>
+
+_true_
+
+</td>
+<td>
+
+Added as of **v0.6.0**, by default this affects lists (not classic calendars) by causing the _End Date_ field's value to be set to the _end_ of the day. The rational for this is that if you have a two day event (for example), you expect the event to last for the entire end of the last day. If no time value is specified for the end date, SharePoint returns that date value as the _start_ of the day, and thus the timeline would not show the event as lasting that entire day. If you want to use the exact date/time value that SharePoint provides, set this property to _false_.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**multipleCategories**
+
+</td>
+<td>String</td>
+<td>
+
+_"useFirst"_
+
+</td>
+<td>
+
+Added as of **v0.6.0**, by default this causes the _first_ value of a _multi-select_ category field to be used in assigning the category to the item. The alternate value is _"useLast"_.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**fieldValueMappings**
+
+</td>
+<td>Object</td>
+<td>
+
+_null_
+
+</td>
+<td>
+
+Added as of **v0.6.3**, by default there are no mappings. To map/change the value of fields to a different value, you can specify an object with properties for the _field name_ to map ("Category" in the below example) with an object value that defines the desired mappings. The following example specifies mappings for the _Category_ field so that the "Admin Event", "Cdr Priority", and "Free Day" values are instead shown with more desired values:
+
+```json
+"fieldValueMappings": {
+   "Category": {
+      "Admin Event": "Administrative",
+      "Cdr Priority": "Unit Function",
+      "Free Day": "Holiday"
+   }
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>
+
+**showFolderView**
+
+</td>
+<td>Boolean</td>
+<td>
+
+_false_
+
+</td>
+<td>
+
+Added as of **v0.6.3**, by default document library events when clicked will open the display form. For scenarios where folders or document sets are used, setting this to _true_ will instead open the folder view that shows the files contained within the folder/document set.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**limitHolidayToRow**
+
+</td>
+<td>Boolean</td>
+<td>
+
+_false_
+
+</td>
+<td>
+
+Added as of **v0.6.3** in which the default behavior was changed to now render holiday category events as background event bars across all rows even when a row is specified. This behavior can be altered by setting the value to _true_ to force the holiday event background bars to be scoped to the specified row.
+
+</td>
+</tr>
+</table>
+
+## Outlook Calendars
 
 Added as of **v0.6.0**, configure these options to specify the Outlook (Exchange) calendars you want to render in the timeline. In order to use this Outlook integration feature, your tenant admins must first approve use of the Graph API permissions necessary to power this feature. Otherwise, you will see errors stating that Graph API permissions have not been approved. Additionally, due to security settings within DoD tenants, you may not be able to utilize this functionality while connected over a Flow 3/commercial network connection. Full functionality may only be possible while connected to NIPR or using VPN or AVD.
 
@@ -418,6 +568,8 @@ Adding to the above, another example below adds mappings for the categories fi
 </tr>
 </table>
 
+### Charm/Icon field
+
 One final aspect of the Outlook Calendars feature to understand is the "Charm/Icon" field. This is a special field that was internally created (via this web part) to make it easier to access this value (it is not listed in the [event resource type](https://learn.microsoft.com/en-us/graph/api/resources/event) documentation). Furthermore, this field can _only_ be set using **Outlook Online/OWA** as it has not yet been incorporated into the Outlook _desktop_ client. It is set by clicking on the "event charm" icon shown to the left of the title field.
 
 ![image](https://github.com/user-attachments/assets/5c0f27dd-70b8-44bf-b4be-1f1498f8ca62)
@@ -460,20 +612,20 @@ The majority of the bottom row's icons have been crossed out because the value o
 | ![image](https://github.com/user-attachments/assets/b0248c53-01f2-4532-8784-1255b8a27e60) | Hotel | Hotel | |
 | ![image](https://github.com/user-attachments/assets/13b7fd2e-07e3-42f1-89f5-e45845d95e0b) | **Credit card** | **CreditCard** | ✅ |
 
-### Visualization Settings
+## Visualization Settings
 The options presented in this section affect how the Timeline is rendered/visualized and can be easily toggled on/off. Note that the "_Set a fixed height to available page size_" option may need to be enabled if you set the "verticalScroll" JSON visualization property to true.
 
-### Date Settings
+## Date Settings
 These final options control the initial view of the Timeline when first rendered on the page as well as the "bounds" for how far to the left (past) and right (future) users can pan/zoom.
 
-## Advanced Features
+# Advanced Features
 
 Within **Page 2** of the settings panel you'll find several advanced settings available.
 
 > [!WARNING]
 > For the code editor to load you must be able to access either the https://cdnjs.cloudflare.com or https://cdn.jsdelivr.net domains. For example, either [this file from CloudFlare](https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.47.0/min/vs/loader.min.js) or [this file from jsDelivr](https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/package.json) must be able to load in your browser. In the DoD365-Sec tenant this is not a requirement.
 
-### Edit Timeline visualization properties
+## Edit Timeline visualization properties
 
 The Timeline Calendar uses the vis.js visualization module to render the base timeline. You can refer to the vis.js [Timeline configuration options](https://visjs.github.io/vis-timeline/docs/timeline/#Configuration_Options) page for all available options, but note that only _String, Number, Boolean_, and _Object_ entries are valid JSON property values.  As an example, here's just a small portion of the properties you can define/change:
 
@@ -488,7 +640,7 @@ The Timeline Calendar uses the vis.js visualization module to render the base ti
 }
 ```
 
-### Customize the hover-over tooltip
+## Customize the hover-over tooltip
 When hovering your mouse over events/items on the Timeline, a tooltip is displayed showing certain field/column values from the underlying list/calendar.  This tooltip can be customized and uses the [Handlebars Language](https://handlebarsjs.com/guide/#language-features) for processing the HTML template.  The main point to understand is that field values are dynamically inserted into the tooltip when surrounded by _double_ curly braces.  For fields (like Description) that have HTML content, you must use _three_ curly braces to prevent escaping HTML characters.  Additionally, the _internal name_ of the field must be used which may not match the display name you see within SharePoint or Outlook.
 
 As shown within the default template that appears when clicking to edit the tooltip, there are also some special "handlers" available for processing field values:
@@ -509,7 +661,7 @@ If the field you need to find is not showing up (or you are running less than v0
 
 You'll see a text/XML response showing the **internal name** of the field you specified ("Organization" in the below example).
 
-> \<d:InternalName xmlns:d="http:\//schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http:&#58;//schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:georss="http:\//www.georss.org/georss" xmlns:gml="http:&#58;//www.opengis.net/gml">**Organization**\</d:InternalName>
+> \<d:InternalName xmlns:d="//schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="//schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:georss="//www.georss.org/georss" xmlns:gml="//www.opengis.net/gml">**Organization**\</d:InternalName>
 
 For Outlook calendars (added in **v0.6.0**), several [event resource type](https://learn.microsoft.com/en-us/graph/api/resources/event) properties have automatically been mapped to fields specified in the default tooltip template to make it easier to integrate with SharePoint calendar data sources. The following table lists these mappings.
 
@@ -522,7 +674,7 @@ For Outlook calendars (added in **v0.6.0**), several [event resource type](https
 | createdDateTime | Created |
 | lastModifiedDateTime | Modified |
 
-### Add custom CSS overrides
+## Add custom CSS overrides
 The final configuration option enables you to add any custom CSS you want to alter how things are rendered.  For example, if you want the display name box content for each row to be centered instead of left justified, rather than duplicating the CSS to do that within each row’s advanced settings area, you can instead write your own CSS override as shown in this default/initial example.
 
 ```css
@@ -548,7 +700,7 @@ For ideas on leveraging the custom CSS overrides section, click to expand these 
 
 <blockquote>
 
-### Current time vertical bar
+**Current time vertical bar**
 
 To change the color of the "current time" vertical bar, you can override this CSS class:
 
@@ -559,7 +711,8 @@ To change the color of the "current time" vertical bar, you can override this CS
 }
 ```
 
-### Allow holiday text to overflow
+***
+**Allow holiday text to overflow**
 
 By default, the text entered for a holiday may not be fully visible depending on your zoom level. For example, the "Veteran's Day" text for this holiday row is cut off.<br>
 ![image](https://github.com/user-attachments/assets/59b3200f-4674-4572-9c66-acdc8e8a71e0)
@@ -584,7 +737,8 @@ If enabling this holiday text overflow, you may also need to add this CSS to ens
 }
 ```
 
-### Rotate holiday text
+***
+**Rotate holiday text**
 
 Instead of using the above overflow options, you may choose to have the holiday text be rotated so it reads vertically. However, just as with the above, you will also see event text overlapping the vertical holiday text. Note that this CSS example assumes "Holiday" is your CSS class name:
 
@@ -599,7 +753,8 @@ div.vis-background div.Holiday {
 
 ![image](https://github.com/user-attachments/assets/104485c5-27f4-4f9d-8a05-8dc2f7870609)
 
-### Alternating row/swimlane colors
+***
+**Alternating row/swimlane colors**
 
 This will make your rows/swimlanes have alternating background colors, similar to an Excel table:
 
@@ -609,7 +764,9 @@ This will make your rows/swimlanes have alternating background colors, similar t
   background-color: bisque;  
 }
 ```
-### Apply specific background colors to rows/swimlanes
+
+***
+**Apply specific background colors to rows/swimlanes**
 
 In order to apply _specific_ background colors, you first need to open the Configure Rows/Swimlanes pane and enter a name for the _CSS Class_ to apply to the row:<br>
 ![image](https://github.com/user-attachments/assets/f92db24a-fbf8-4797-b28c-2294273fc4b9)
@@ -760,7 +917,7 @@ By default, single-day events will render with a dot colored by the applicable c
 
 </details>
 
-## About section
+# "About" section/page
 
 The final **Page 3** of the settings panel doesn't actually provide any _configurable_ settings, but instead provides information about the web part that can be useful for troubleshooting as shown below. As of **v0.6.0**, it also includes a listing of [tenant approved] "Graph API Scopes" that can be useful in troubleshooting the Outlook calendar integration functionality. Ideally you would see something like the following which indicates the _minimum_ needed scopes/permissions to enable full functionality within the Timeline Calendar:
 
